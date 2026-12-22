@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduOnline | Cursos en Línea</title>
+    <!-- Bootstrap 5 CSS vía CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- NAVBAR (fondo claro, acentos azules/verdes, logo y botón de modo oscuro) -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="#inicio">EduOnline</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuEduOnline" aria-controls="menuEduOnline" aria-expanded="false" aria-label="Alternar navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuEduOnline">
+                <button type="button" id="btn-modo-oscuro" class="btn btn-outline-primary btn-sm ms-auto mt-2 mt-lg-0">
+                    Modo oscuro
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CAROUSEL (5 slides, autoplay 4000 ms, indicadores, prev/next, texto superpuesto) -->
+    <header id="inicio">
+        <div id="carouselEduOnline" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselEduOnline" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselEduOnline" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselEduOnline" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#carouselEduOnline" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                <button type="button" data-bs-target="#carouselEduOnline" data-bs-slide-to="4" aria-label="Slide 5"></button>
+            </div>
+
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <!-- CAMBIA AQUÍ LA IMAGEN DEL SLIDE 1 (ej. img/slide1.jpg) -->
+                    <img src="imagenes/desarrolloweb.png" class="d-block w-100 carousel-img" alt="Desarrollo Web Full Stack">
+                    <div class="carousel-caption d-block bg-dark bg-opacity-50 rounded p-3">
+                        <h5>Desarrollo Web Moderno</h5>
+                        <p>Aprende HTML5, CSS3, Bootstrap 5 y JavaScript desde cero.</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <!-- CAMBIA AQUÍ LA IMAGEN DEL SLIDE 2 (ej. img/slide2.jpg) -->
+                    <img src="imagenes/csharp.png" class="d-block w-100 carousel-img" alt="Programación Orientada a Objetos">
+                    <div class="carousel-caption d-block bg-dark bg-opacity-50 rounded p-3">
+                        <h5>Programación con C# y .NET</h5>
+                        <p>Construye aplicaciones de escritorio y sistemas estructurados.</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <!-- CAMBIA AQUÍ LA IMAGEN DEL SLIDE 3 (ej. img/slide3.jpg) -->
+                    <img src="imagenes/basededatos.png" class="d-block w-100 carousel-img" alt="Administración de Bases de Datos">
+                    <div class="carousel-caption d-block bg-dark bg-opacity-50 rounded p-3">
+                        <h5>Bases de Datos SQL</h5>
+                        <p>Diseña consultas eficientes, índices y respaldos seguros.</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <!-- CAMBIA AQUÍ LA IMAGEN DEL SLIDE 4 (ej. img/slide4.jpg) -->
+                    <img src="imagenes/redes.png" class="d-block w-100 carousel-img" alt="Redes y Servidores">
+                    <div class="carousel-caption d-block bg-dark bg-opacity-50 rounded p-3">
+                        <h5>Redes y Administración de Servidores</h5>
+                        <p>Configura DNS, enrutamiento y acceso remoto en entornos prácticos.</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <!-- CAMBIA AQUÍ LA IMAGEN DEL SLIDE 5 (ej. img/slide5.jpg) -->
+                    <img src="imagenes/responsive.png" class="d-block w-100 carousel-img" alt="Diseño de Interfaces">
+                    <div class="carousel-caption d-block bg-dark bg-opacity-50 rounded p-3">
+                        <h5>Diseño UI/UX Responsive</h5>
+                        <p>Crea interfaces limpias, accesibles y adaptables a cualquier pantalla.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselEduOnline" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselEduOnline" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Siguiente</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- SECCIÓN DE CURSOS (grid 1 col móvil, 2 tablet, 3 escritorio, 6 tarjetas) -->
+    <main id="cursos" class="container py-5">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+            <div>
+                <h1 class="h2 fw-bold mb-1">Cursos Disponibles</h1>
+                <p class="text-muted mb-0">Precios expresados en bolivianos (Bs.).</p>
+            </div>
+            <span class="badge bg-success fs-6" id="resumen-inscripcion">Inscritos: 0 | Total: Bs. 0</span>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            <!-- Curso 1 -->
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <!-- CAMBIA AQUÍ LA IMAGEN DEL CURSO 1 -->
+                    <img src="imagenes/html.png" class="card-img-top curso-img" alt="Fundamentos de HTML5 y Bootstrap 5">
+                    <div class="card-body d-flex flex-column">
+                        <div class="mb-2 d-flex gap-2 flex-wrap">
+                            <span class="badge bg-primary">Básico</span>
+                            <span class="badge bg-info text-dark">Desarrollo Web</span>
+                        </div>
+                        <h2 class="h5 card-title fw-bold">Fundamentos de HTML5 y Bootstrap 5</h2>
+                        <p class="card-text text-muted">Maqueta sitios web responsive con grillas, componentes y buenas prácticas.</p>
+                        <div class="mt-auto pt-3 border-top">
+                            <p class="small text-secondary mb-2">Duración: 24 horas</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 text-primary">Bs. 180</span>
+                                <button type="button" class="btn btn-primary btn-inscribirse" data-curso="Fundamentos de HTML5 y Bootstrap 5" data-precio="180">
+                                    Inscribirse
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Curso 2 -->
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <!-- CAMBIA AQUÍ LA IMAGEN DEL CURSO 2 -->
+                    <img src="imagenes/javascript.png" class="card-img-top curso-img" alt="JavaScript para la Web">
+                    <div class="card-body d-flex flex-column">
+                        <div class="mb-2 d-flex gap-2 flex-wrap">
+                            <span class="badge bg-warning text-dark">Intermedio</span>
+                            <span class="badge bg-info text-dark">Programación</span>
+                        </div>
+                        <h2 class="h5 card-title fw-bold">JavaScript para la Web</h2>
+                        <p class="card-text text-muted">Manipulación del DOM, eventos, validaciones y lógica interactiva en el navegador.</p>
+                        <div class="mt-auto pt-3 border-top">
+                            <p class="small text-secondary mb-2">Duración: 30 horas</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 text-primary">Bs. 240</span>
+                                <button type="button" class="btn btn-primary btn-inscribirse" data-curso="JavaScript para la Web" data-precio="240">
+                                    Inscribirse
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Curso 3 -->
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <!-- CAMBIA AQUÍ LA IMAGEN DEL CURSO 3 -->
+                    <img src="imagenes/csharforms.png" class="card-img-top curso-img" alt="C# Windows Forms Práctico">
+                    <div class="card-body d-flex flex-column">
+                        <div class="mb-2 d-flex gap-2 flex-wrap">
+                            <span class="badge bg-warning text-dark">Intermedio</span>
+                            <span class="badge bg-info text-dark">Escritorio</span>
+                        </div>
+                        <h2 class="h5 card-title fw-bold">C# Windows Forms Práctico</h2>
+                        <p class="card-text text-muted">Desarrolla aplicaciones de gestión con formularios, clases y persistencia local.</p>
+                        <div class="mt-auto pt-3 border-top">
+                            <p class="small text-secondary mb-2">Duración: 36 horas</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 text-primary">Bs. 310</span>
+                                <button type="button" class="btn btn-primary btn-inscribirse" data-curso="C# Windows Forms Práctico" data-precio="310">
+                                    Inscribirse
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Curso 4 -->
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <!-- CAMBIA AQUÍ LA IMAGEN DEL CURSO 4 -->
+                    <img src="imagenes/basededatos.png" class="card-img-top curso-img" alt="SQL y Modelado Relacional">
+                    <div class="card-body d-flex flex-column">
+                        <div class="mb-2 d-flex gap-2 flex-wrap">
+                            <span class="badge bg-primary">Básico</span>
+                            <span class="badge bg-info text-dark">Bases de Datos</span>
+                        </div>
+                        <h2 class="h5 card-title fw-bold">SQL y Modelado Relacional</h2>
+                        <p class="card-text text-muted">Normalización de tablas, claves, joins y consultas de reportes operativos.</p>
+                        <div class="mt-auto pt-3 border-top">
+                            <p class="small text-secondary mb-2">Duración: 28 horas</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 text-primary">Bs. 220</span>
+                                <button type="button" class="btn btn-primary btn-inscribirse" data-curso="SQL y Modelado Relacional" data-precio="220">
+                                    Inscribirse
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Curso 5 -->
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <!-- CAMBIA AQUÍ LA IMAGEN DEL CURSO 5 -->
+                    <img src="imagenes/github.png" class="card-img-top curso-img" alt="Git, GitHub y Despliegue Web">
+                    <div class="card-body d-flex flex-column">
+                        <div class="mb-2 d-flex gap-2 flex-wrap">
+                            <span class="badge bg-primary">Básico</span>
+                            <span class="badge bg-info text-dark">DevOps</span>
+                        </div>
+                        <h2 class="h5 card-title fw-bold">Git, GitHub y Despliegue Web</h2>
+                        <p class="card-text text-muted">Control de versiones en equipo, ramas, pull requests y publicación en la nube.</p>
+                        <div class="mt-auto pt-3 border-top">
+                            <p class="small text-secondary mb-2">Duración: 18 horas</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 text-primary">Bs. 150</span>
+                                <button type="button" class="btn btn-primary btn-inscribirse" data-curso="Git, GitHub y Despliegue Web" data-precio="150">
+                                    Inscribirse
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Curso 6 -->
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <!-- CAMBIA AQUÍ LA IMAGEN DEL CURSO 6 -->
+                    <img src="imagenes/api.png" class="card-img-top curso-img" alt="Arquitectura API y Seguridad">
+                    <div class="card-body d-flex flex-column">
+                        <div class="mb-2 d-flex gap-2 flex-wrap">
+                            <span class="badge bg-danger">Avanzado</span>
+                            <span class="badge bg-info text-dark">Backend</span>
+                        </div>
+                        <h2 class="h5 card-title fw-bold">Arquitectura API y Seguridad</h2>
+                        <p class="card-text text-muted">Diseño de servicios REST, autenticación, manejo de errores y buenas prácticas.</p>
+                        <div class="mt-auto pt-3 border-top">
+                            <p class="small text-secondary mb-2">Duración: 40 horas</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 text-primary">Bs. 390</span>
+                                <button type="button" class="btn btn-primary btn-inscribirse" data-curso="Arquitectura API y Seguridad" data-precio="390">
+                                    Inscribirse
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER (oscuro, texto claro, 3 columnas responsive) -->
+    <footer id="footer" class="bg-dark text-light pt-5 pb-4 mt-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Columna 1: Información de la empresa (ficticia) -->
+                <div class="col-12 col-md-4">
+                    <h3 class="h5 fw-bold text-info">EduOnline</h3>
+                    <p class="mb-1">Av. Mutualista #420, Santa Cruz de la Sierra</p>
+                    <p class="mb-1">Tel: +591 3 345-8910</p>
+                    <p class="mb-0">Correo: contacto@eduonline-demo.bo</p>
+                </div>
+
+                <!-- Columna 2: Enlaces rápidos -->
+                <div class="col-12 col-md-4">
+                    <h3 class="h5 fw-bold text-info">Enlaces Rápidos</h3>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-1"><a href="#inicio" class="link-light text-decoration-none">Inicio</a></li>
+                        <li class="mb-1"><a href="#cursos" class="link-light text-decoration-none">Catálogo de Cursos</a></li>
+                        <li class="mb-1"><a href="#footer" class="link-light text-decoration-none">Términos y Condiciones</a></li>
+                        <li><a href="#footer" class="link-light text-decoration-none">Soporte Estudiantil</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Redes sociales -->
+                <div class="col-12 col-md-4">
+                    <h3 class="h5 fw-bold text-info">Redes Sociales</h3>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-1"><a href="https://facebook.com" target="_blank" rel="noopener" class="link-light text-decoration-none">Facebook</a></li>
+                        <li class="mb-1"><a href="https://instagram.com" target="_blank" rel="noopener" class="link-light text-decoration-none">Instagram</a></li>
+                        <li class="mb-1"><a href="https://youtube.com" target="_blank" rel="noopener" class="link-light text-decoration-none">YouTube</a></li>
+                        <li><a href="https://linkedin.com" target="_blank" rel="noopener" class="link-light text-decoration-none">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="border-secondary my-4">
+            <p class="text-center text-secondary small mb-0">© 2026 EduOnline. Todos los derechos reservados a la empresa "the fool"</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS vía CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Lógica opcional de inscripción -->
+    <script src="js/javascript.js"></script>
+</body>
+</html>
